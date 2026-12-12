@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muhammad Alfredo — S1 Informatika | Neo-Japan Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#top" class="brand">
+        <span class="hanko">アルフレド</span>
+        <span class="brand-text">ALFREDO.DEV</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Navigasi utama">
+        <a href="#profil">Profil</a>
+        <a href="#pendidikan">Pendidikan</a>
+        <a href="#dojo-games">Dojo Games</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="btn-sound" class="btn-ghost" type="button" title="Suara Koto">
+          ♪ Suara: ON
+        </button>
+        <button id="btn-open-profile" class="btn-primary" type="button">
+          Kartu Profil
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO / PROFIL -->
+    <section id="profil" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <div class="badge-row">
+            <span class="pill-tag">東京 × DEPOK • INFORMATIKA</span>
+            <span class="status-dot"><i class="dot"></i> Mahasiswa Aktif</span>
+          </div>
+
+          <h1>Muhammad Alfredo</h1>
+          <p class="subtitle">
+            Mahasiswa <strong>S1 Informatika — Universitas Gunadarma</strong>, lahir di
+            <strong>Jakarta, 26 Mei 2008</strong>. Membangun antarmuka web modern,
+            animasi halus, dan pengalaman interaktif bernuansa budaya Jepang.
+          </p>
+
+          <div class="cta-row">
+            <button id="btn-modal-id" class="btn-primary" type="button">
+              Lihat Profil Lengkap (Meishi)
+            </button>
+            <a href="#dojo-games" class="btn-secondary">Mainkan Dojo Games</a>
+          </div>
+
+          <div class="stats-grid" id="stats-grid">
+            <button class="stat-card active" type="button" data-info="Lahir 26 Mei 2008 di Jakarta, DKI Jakarta.">
+              <span class="stat-num">2008</span>
+              <span class="stat-label">Kelahiran Jakarta</span>
+            </button>
+            <button class="stat-card" type="button" data-info="Mahasiswa S1 Informatika Universitas Gunadarma sejak 2026.">
+              <span class="stat-num">S1</span>
+              <span class="stat-label">Informatika Gunadarma</span>
+            </button>
+            <button class="stat-card" type="button" data-info="4 Jenjang pendidikan: SD, SMP, SMA, dan S1 Kampus.">
+              <span class="stat-num">4</span>
+              <span class="stat-label">Jenjang Pendidikan</span>
+            </button>
+          </div>
+          <p id="stat-detail" class="stat-detail">
+            Lahir 26 Mei 2008 di Jakarta, DKI Jakarta.
+          </p>
+        </div>
+
+        <div class="profile-card-wrap reveal">
+          <div class="profile-card" id="open-profile-from-card" role="button" tabindex="0">
+            <div class="avatar-frame">
+              <img src="assets/alfredo.jpeg" alt="Foto wajah Muhammad Alfredo" />
+              <span class="online-badge">ONLINE</span>
+            </div>
+            <div class="profile-meta">
+              <div class="jp-caption">情報工学 • ムハンマド・アルフレド</div>
+              <h2>Muhammad Alfredo</h2>
+              <p>S1 Informatika • Universitas Gunadarma</p>
+              <ul class="info-list">
+                <li><span>TTL</span><strong>Jakarta, 26 Mei 2008</strong></li>
+                <li><span>Status</span><strong>Mahasiswa (2026 – Sekarang)</strong></li>
+                <li><span>Kampus</span><strong>Jl. Margonda Raya No. 100, Depok</strong></li>
+              </ul>
+              <span class="card-hint">Klik untuk membuka kartu identitas digital →</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIWAYAT PENDIDIKAN -->
+    <section id="pendidikan" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">学歴 • RIWAYAT PENDIDIKAN</span>
+            <h2>Catatan Sekolah &amp; Kampus</h2>
+          </div>
+          <div class="filter-group" role="group" aria-label="Filter jenjang pendidikan">
+            <button class="filter-btn active" data-filter="all" type="button">Semua</button>
+            <button class="filter-btn" data-filter="kuliah" type="button">Kuliah</button>
+            <button class="filter-btn" data-filter="sma" type="button">SMA</button>
+            <button class="filter-btn" data-filter="smp" type="button">SMP</button>
+            <button class="filter-btn" data-filter="sd" type="button">SD</button>
+          </div>
+        </div>
+
+        <div id="edu-grid" class="edu-grid"></div>
+      </div>
+    </section>
+
+    <!-- DOJO MINI GAMES & ONLINE LEADERBOARD -->
+    <section id="dojo-games" class="section">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="section-kicker">道場アーケード • DOJO MINI GAMES</span>
+            <h2>Permainan &amp; Papan Skor Online</h2>
+          </div>
+          <div class="player-bar">
+            <label for="player-name" class="sr-only">Nama Pemain</label>
+            <input
+              id="player-name"
+              type="text"
+              maxlength="18"
+              placeholder="Nickname pemain..."
+              value="AlfredoSan"
+            />
+            <span id="lb-status" class="live-pill">● LOCAL + SYNC READY</span>
+          </div>
+        </div>
+
+        <div class="arcade-layout">
+          <div class="game-panel reveal">
+            <div class="game-tabs" role="tablist">
+              <button class="game-tab active" data-game="sakura" type="button">
+                1. Sakura Slash
+              </button>
+              <button class="game-tab" data-game="reflex" type="button">
+                2. Daruma Reflex
+              </button>
+              <button class="game-tab" data-game="memory" type="button">
+                3. Kanji Code Match
+              </button>
+            </div>
+
+            <!-- GAME 1: SAKURA SLASH -->
+            <div id="game-sakura" class="game-box active">
+              <div class="game-hud">
+                <span>Skor: <strong id="sakura-score">0</strong></span>
+                <span>Waktu: <strong id="sakura-time">20</strong>s</span>
+                <button id="btn-start-sakura" class="btn-primary sm" type="button">Mulai</button>
+              </div>
+              <p class="game-guide">
+                Klik kelopak <strong>Sakura (+10)</strong> dan bintang <strong>★ (+25)</strong> sebelum jatuh. Hindari bom <strong>💣 (-15)</strong>!
+              </p>
+              <div id="sakura-arena" class="sakura-arena"></div>
+            </div>
+
+            <!-- GAME 2: DARUMA REFLEX -->
+            <div id="game-reflex" class="game-box">
+              <div class="game-hud">
+                <span>Ronde: <strong id="reflex-round">0/5</strong></span>
+                <span>Rata-rata: <strong id="reflex-avg">-</strong> ms</span>
+                <button id="btn-start-reflex" class="btn-primary sm" type="button">Mulai</button>
+              </div>
+              <p class="game-guide">
+                Tunggu hingga Daruma berubah menjadi <strong>EMAS (金)</strong> lalu klik secepat mungkin!
+              </p>
+              <button id="daruma-pad" class="daruma-pad waiting" type="button">
+                <span class="daruma-icon">達磨</span>
+                <span id="daruma-text">Tekan "Mulai" untuk menguji refleks</span>
+              </button>
+            </div>
+
+            <!-- GAME 3: KANJI CODE MATCH -->
+            <div id="game-memory" class="game-box">
+              <div class="game-hud">
+                <span>Cocok: <strong id="memory-pairs">0/6</strong></span>
+                <span>Langkah: <strong id="memory-moves">0</strong></span>
+                <button id="btn-start-memory" class="btn-primary sm" type="button">Acak Ulang</button>
+              </div>
+              <p class="game-guide">
+                Cocokkan 6 pasang kartu simbol Jepang &amp; Informatika dengan langkah sesedikit mungkin.
+              </p>
+              <div id="memory-grid" class="memory-grid"></div>
+            </div>
+          </div>
+
+          <!-- LEADERBOARD -->
+          <aside class="leaderboard-card reveal">
+            <div class="lb-header">
+              <div>
+                <h3>🏆 Papan Skor</h3>
+                <p id="lb-game-label">Game: Sakura Slash</p>
+              </div>
+              <span class="pb-chip">Best Anda: <strong id="personal-best">0</strong></span>
+            </div>
+
+            <div class="lb-config-note">
+              <strong>Mode Online Bersama:</strong> Secara bawaan menyimpan skor lokal &amp; sesi browser.
+              Untuk papan skor global lintas perangkat real-time, isi <code>SUPABASE_URL</code> dan
+              <code>SUPABASE_ANON_KEY</code> di <code>app.js</code>.
+            </div>
+
+            <ol id="leaderboard-list" class="lb-list"></ol>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- MODAL KARTU PROFIL (MEISHI) -->
+  <div id="profile-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-modal="true"></div>
+    <div class="modal-card meishi-card" role="dialog" aria-modal="true" aria-labelledby="meishi-title">
+      <button class="modal-close" type="button" data-close-modal="true" aria-label="Tutup">✕</button>
+      <div class="meishi-header">
+        <img src="assets/alfredo.jpeg" alt="Foto wajah Muhammad Alfredo" class="meishi-avatar" />
+        <div>
+          <span class="pill-tag">DIGITAL MEISHI • 名刺</span>
+          <h3 id="meishi-title">Muhammad Alfredo</h3>
+          <p>Mahasiswa S1 Informatika — Universitas Gunadarma</p>
+        </div>
+      </div>
+      <div class="meishi-body">
+        <div class="meishi-row"><span>Tempat, Tanggal Lahir</span><strong>Jakarta, 26 Mei 2008</strong></div>
+        <div class="meishi-row"><span>Program Studi</span><strong>S1 Informatika (2026 – Sekarang)</strong></div>
+        <div class="meishi-row"><span>Kampus</span><strong>Jl. Margonda Raya No. 100, Pondok Cina, Beji, Depok 16424</strong></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL DETAIL PENDIDIKAN -->
+  <div id="edu-modal" class="modal" aria-hidden="true">
+    <div class="modal-backdrop" data-close-edu="true"></div>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="edu-modal-title">
+      <button class="modal-close" type="button" data-close-edu="true" aria-label="Tutup">✕</button>
+      <img id="edu-modal-img" src="" alt="" class="edu-modal-img" />
+      <div class="edu-modal-content">
+        <span id="edu-modal-period" class="pill-tag"></span>
+        <h3 id="edu-modal-title"></h3>
+        <p id="edu-modal-address" class="edu-address"></p>
+        <p id="edu-modal-note" class="edu-note"></p>
+        <div class="modal-actions">
+          <button id="btn-copy-address" class="btn-primary sm" type="button">Salin Alamat</button>
+          <span id="copy-feedback" class="copy-feedback"></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
